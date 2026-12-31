@@ -1,36 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jeffco Luxury</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JEFFCO LUXURY</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0a;color:#fff}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.9)),url('https://images.unsplash.com/photo-1563720223185-11003d516935?w=1200') center/cover}
-h1{font-size:52px;color:#d4af37;letter-spacing:3px}
-h2{font-size:22px;font-weight:normal;margin:15px 0 30px}
-.btn{background:#d4af37;color:#000;padding:16px 35px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px}
-section{padding:60px 25px;text-align:center}
-h3{color:#d4af37;font-size:32px;margin-bottom:20px}
-p{color:#ddd;line-height:1.7;font-size:18px}
-.card{background:#161616;border:1px solid #d4af37;border-radius:15px;padding:25px;margin:20px auto;max-width:500px}
-footer{padding:30px;text-align:center;color:#999}
-</style>
-</head>
-<body>
-<div class="hero">
-<h1>JEFFCO<br>LUXURY</h1>
-<h2>Luxury, Style & Comfort You Deserve</h2>
-<a class="btn" href="https://wa.me/2348000000000">Chat on WhatsApp</a>
-</div>
-<section>
-<h3>Welcome to Jeffco Luxury</h3>
-<p>We bring you premium quality and first-class service. Experience luxury like never before.</p>
-<div class="card"><h3>Premium Quality</h3><p>Only the best for our customers.</p></div>
-<div class="card"><h3>Trusted Service</h3><p>Fast, reliable and professional.</p></div>
-<div class="card"><h3>Best Prices</h3><p>Luxury wey no go break your pocket.</p></div>
-</section>
-<footer>© 2026 Jeffco Luxury. All rights reserved.</footer>
-</body>
-</html>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#0b0b0b;color:#fff}
+header{padding:20px;text-align:center;background:#000;border-bottom:2px solid gold}header h1{color:gold}
+.hero,.section,.contact{padding:45px 20px;text-align:center}.hero h2{font-size:36px;color:gold}
+.btn{display:inline-block;background:gold;color:#000;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:bold;margin:5px;border:none;cursor:pointer}
+.btn2{background:#25D366;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;max-width:1000px;margin:auto}
+.card{background:#171717;padding:18px;border:1px solid #333;border-radius:15px}.card h3{color:gold}.card img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+form{max-width:520px;margin:auto;text-align:left}input,textarea,select{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #444;background:#171717;color:#fff}
+.calc,.order{background:#171717;border:1px solid gold;padding:14px;border-radius:10px;margin:10px auto;max-width:700px;text-align:left}
+a{color:gold}.whatsapp{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;text-decoration:none;font-weight:bold}
+</style></head><body>
+<header><h1>JEFFCO LUXURY</h1><p>Quality • Class • Style</p></header>
+<section class="hero"><h2>Welcome to Jeffco Luxury</h2><p style="margin:14px">Buy quality products, or sell here, Jeffco collect only 10% commission.</p>
+<a class="btn btn2" href="https://wa.me/2349073560523">WhatsApp Us</a><a class="btn" href="#sell">Sell on Jeffco</a><a class="btn" href="#order">Place Order</a></section>
+
+<section class="section"><h2 style="color:gold;margin-bottom:18px">Our Products</h2><div class="grid" id="products"></div></section>
+
+<section class="section"><h2 style="color:gold">Admin Add Product</h2>
+<form onsubmit="addProduct(event)">
+<input id="apass" type="password" placeholder="Admin password" required>
+<input id="pname" placeholder="Product name" required>
+<input id="pprice" type="number" placeholder="Price ₦" required>
+<input id="pimg" type="file" accept="image/*" required>
+<button class="btn" style="width:100%">Add Product</button></form></section>
+
+<section class="section" id="order"><h2 style="color:gold">Place Order</h2>
+<form onsubmit="placeOrder(event)">
+<input id="buyer" placeholder="Buyer full name" required><input id="buyerPhone" placeholder="Buyer WhatsApp number" required>
+<input id="orderProduct" placeholder="Product name" required><input id="sellerName" placeholder="Seller name" required>
+<input id="orderPrice" type="number" placeholder="Price ₦" required><input id="address" placeholder="Delivery address" required>
+<button class="btn btn2" style="width:100%">Submit Order</button></form></section>
+
+<section class="section" id="sell"><h2 style="color:gold">Sell on Jeffco Luxury</h2><p>Jeffco 10%, Seller 90%</p>
+<form onsubmit="sell(event)">
+<input id="sname" placeholder="Your full name" required><input id="sphone" placeholder="Your WhatsApp number" required>
+<input id="sproduct" placeholder="Product name" required><input id="sprice" type="number" placeholder="Price ₦" required oninput="calc()">
+<div class="calc" id="calcBox">Type price to see your money</div><textarea id="sdesc" placeholder="Describe product"></textarea>
+<label><input type="checkbox" required style="width:auto"> I agree to 10% Jeffco commission</label>
+<button class="btn btn2" style="width:100%;margin-top:12px">Submit to Sell</button></form></section>
+
+<section class="section"><h2 style="color:gold">Admin Tracker</h2>
+<form onsubmit="login(event)"><input id="pass" type="password" placeholder="Admin password"><button class="btn" style="width:100%">Open Tracker</button></form>
+<div id="admin" style="display:none;margin-top:20px"><div class="grid">
+<div class="card"><h3>Total Sales</h3><p id="totalSales"></p></div><div class="card"><h3>My Commission 10%</h3><p id="totalCommission"></p></div>
+<div class="card"><h3>Sellers 90%</h3><p id="totalSeller"></p></div><div class="card"><h3>Total Orders</h3><p id="totalOrders"></p></div></div>
+<div id="orders"></div></div></section>
+
+<section class="contact"><h2 style="color:gold">Contact Us</h2><br>
+<p>WhatsApp / Call: <a href="tel:+2349073560523">09073560523</a></p><br>
+<p>Email: <a href="mailto:ohwesirijeffrey385@gmail.com">ohwesirijeffrey385@gmail.com</a></p></section>
+<a class="whatsapp" href="https://wa.me/2349073560523">WhatsApp</a>
+<script>
+let data=JSON.parse(localStorage.getItem("jeffcoOrders")||"[]");
+let prods=JSON.parse(localStorage.getItem("jeffcoProducts")||"[]");
+function save(){localStorage.setItem("jeffcoOrders",JSON.stringify(data));render();}
+function renderProducts(){products.innerHTML=prods.length?prods.map((p,i)=>`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>₦${(+p.price).toLocaleString()}</p><a class="btn btn2" href="https://wa.me/2349073560523?text=${encodeURIComponent("I want to order "+p.name+" ₦"+(+p.price).toLocaleString())}">Order</a><button class="btn" onclick="delProduct(${i})">Delete</button></div>`).join(""):"<p>No product yet. Admin add product below.</p>";}
+function addProduct(e){e.preventDefault();if(apass.value!="2006")return alert("Wrong admin password");let r=new FileReader();r.onload=()=>{prods.unshift({name:pname.value,price:pprice.value,img:r.result});localStorage.setItem("jeffcoProducts",JSON.stringify(prods));renderProducts();alert("Product added");e.target.reset();};r.readAsDataURL(pimg.files[0]);}
+function delProduct(i){if(prompt("Admin password")!="2006")return alert("Wrong password");prods.splice(i,1);localStorage.setItem("jeffcoProducts",JSON.stringify(prods));renderProducts();}
+function calc(){let p=+sprice.value||0;calcBox.innerHTML="Price: ₦"+p.toLocaleString()+"<br>Jeffco 10%: ₦"+(p*.1).toLocaleString()+"<br>Seller 90%: ₦"+(p*.9).toLocaleString();}
+function sell(e){e.preventDefault();let p=+sprice.value;window.open("https://wa.me/2349073560523?text="+encodeURIComponent("I want to sell. I agree 10% commission.\nName: "+sname.value+"\nPhone: "+sphone.value+"\nProduct: "+sproduct.value+"\nPrice: ₦"+p.toLocaleString()+"\n"+sdesc.value));}
+function placeOrder(e){e.preventDefault();let id="JEF"+Date.now().toString().slice(-6),p=+orderPrice.value;let o={id,buyer:buyer.value,phone:buyerPhone.value,product:orderProduct.value,seller:sellerName.value,price:p,address:address.value,status:"Pending",date:new Date().toLocaleString()};data.unshift(o);save();window.open("https://wa.me/2349073560523?text="+encodeURIComponent("New Order "+id+"\nBuyer: "+o.buyer+"\nProduct: "+o.product+"\nSeller: "+o.seller+"\nPrice: ₦"+p.toLocaleString()+"\nMy 10%: ₦"+(p*.1).toLocaleString()+"\nDelivery: "+o.address));alert("Order ID: "+id);}
+function login(e){e.preventDefault();if(pass.value=="2006"){admin.style.display="block";render();}else alert("Wrong password");}
+function setStatus(i,s){data[i].status=s;save();}
+function render(){let s=data.reduce((a,o)=>a+o.price,0);totalSales.textContent="₦"+s.toLocaleString();totalCommission.textContent="₦"+(s*.1).toLocaleString();totalSeller.textContent="₦"+(s*.9).toLocaleString();totalOrders.textContent=data.length;orders.innerHTML=data.map((o,i)=>`<div class="order"><b style="color:gold">${o.id}</b> ${o.status}<br>${o.date}<br>Buyer: ${o.buyer} ${o.phone}<br>Product: ${o.product}<br>Seller: ${o.seller}<br>₦${o.price.toLocaleString()} | My 10%: ₦${(o.price*.1).toLocaleString()} | Seller 90%: ₦${(o.price*.9).toLocaleString()}<br>Delivery: ${o.address}<select onchange="setStatus(${i},this.value)"><option>Pending</option><option>Paid</option><option>Shipped</option><option>Delivered</option><option>Seller Paid</option><option>Cancelled</option></select></div>`).join("");}
+renderProducts();
+</script></body></html>
